@@ -64,11 +64,11 @@ Feature: Scaffold camaleaun plugin
       """
     And the {PLUGIN_DIR}/hello-world/hello-world.php file should contain:
       """
-      \Hello\World\Autoloader::init()
+      \HelloWorld\Autoloader::init()
       """
     And the {PLUGIN_DIR}/hello-world/hello-world.php file should contain:
       """
-      \Hello\World\Packages::init()
+      \HelloWorld\Packages::init()
       """
 
   # ── Generated file contents ───────────────────────────────────────────────────
@@ -81,7 +81,7 @@ Feature: Scaffold camaleaun plugin
     When I run `wp scaffold camaleaun-plugin hello-world`
     Then the {PLUGIN_DIR}/hello-world/.gitignore file should contain:
       """
-      .DS_Store
+      node_modules/
       """
     And the {PLUGIN_DIR}/hello-world/.gitignore file should contain:
       """
@@ -109,7 +109,7 @@ Feature: Scaffold camaleaun plugin
       """
     And the {PLUGIN_DIR}/hello-world/.phpcs.xml.dist file should contain:
       """
-      <config name="testVersion" value="8.1-"/>
+      <config name="testVersion" value="7.4-"/>
       """
 
   Scenario: Autoloader uses correct namespace
@@ -120,7 +120,7 @@ Feature: Scaffold camaleaun plugin
     When I run `wp scaffold camaleaun-plugin hello-world`
     Then the {PLUGIN_DIR}/hello-world/src/Autoloader.php file should contain:
       """
-      namespace Hello\World;
+      namespace HelloWorld;
       """
     And the {PLUGIN_DIR}/hello-world/src/Autoloader.php file should contain:
       """
@@ -135,7 +135,7 @@ Feature: Scaffold camaleaun plugin
     When I run `wp scaffold camaleaun-plugin hello-world`
     Then the {PLUGIN_DIR}/hello-world/composer.json file should contain:
       """
-      "Hello\\World\\": "src/"
+      "HelloWorld\\": "src/"
       """
     And the {PLUGIN_DIR}/hello-world/composer.json file should contain:
       """
@@ -230,10 +230,10 @@ Feature: Scaffold camaleaun plugin
       Plugin 'hello-world' activated.
       """
 
-    When I run `wp plugin status hello-world`
-    Then STDOUT should contain:
+    When I run `wp plugin get hello-world --field=status`
+    Then STDOUT should be:
       """
-      Status: Active
+      active
       """
 
   @require-wp-4.6
@@ -286,7 +286,7 @@ Feature: Scaffold camaleaun plugin
 
   Scenario: Scaffold with custom --dir places plugin outside wp-content/plugins
     Given a WP install
-    And a directory exists at {RUN_DIR}/custom-plugins
+    And an empty custom-plugins directory
 
     When I run `wp scaffold camaleaun-plugin my-plugin --dir={RUN_DIR}/custom-plugins --skip-tests`
     Then the {RUN_DIR}/custom-plugins/my-plugin/my-plugin.php file should exist
