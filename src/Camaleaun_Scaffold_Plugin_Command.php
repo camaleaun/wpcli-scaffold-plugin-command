@@ -256,7 +256,7 @@ class Camaleaun_Scaffold_Plugin_Command extends WP_CLI_Command {
 	 */
 	private function extract_github_owner( string $url ): string {
 		$parsed = parse_url( $url );
-		if ( empty( $parsed['host'] ) || ! str_contains( $parsed['host'], 'github.com' ) ) {
+		if ( empty( $parsed['host'] ) || false === strpos( $parsed['host'], 'github.com' ) ) {
 			return '';
 		}
 		$parts = array_filter( explode( '/', trim( $parsed['path'] ?? '', '/' ) ) );

@@ -11,6 +11,7 @@
         }
     ],
     "require": {
+        "php": ">=7.4",
         "wp-cli/wp-cli": "^2 || ^3.0.1"
     },
     "require-dev": {
