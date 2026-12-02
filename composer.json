@@ -11,9 +11,10 @@
         }
     ],
     "require": {
-        "wp-cli/wp-cli": "^2.0"
+        "wp-cli/wp-cli": "^2 || ^3.0.1"
     },
     "require-dev": {
+        "wp-cli/extension-command": "^2 || ^3",
         "wp-cli/wp-cli-tests": "^4.2 || ^5"
     },
     "config": {
@@ -21,7 +22,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "johnpbloch/wordpress-core-installer": true
+            "johnpbloch/wordpress-core-installer": true,
+            "phpstan/extension-installer": true
         },
         "lock": false
     },
